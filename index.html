@@ -566,7 +566,8 @@ body.locked .lockbanner{display:block}
 /* 값을 보여주는 컨트롤(현재 팀/브랜드/목표/상태)은 그대로 보이되 조작만 막는다 — 색은 안 바꿈 */
 body.locked .slot select, body.locked .slot input.brand,
 body.locked .tgt-input, body.locked .seg-btn,
-body.locked .prop-team, body.locked .pool textarea {
+body.locked .prop-team, body.locked .pool textarea,
+body.locked .pd-group-ok {
   pointer-events:none; cursor:default;
 }
 /* 순수 액션 버튼(정보 없이 누르는 용도)은 보기 전용 모드에서 아예 숨긴다 */
@@ -1702,7 +1703,7 @@ const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 const ref = k => { const [wi,ck,si] = k.split("|"); return {w:state.weeks[+wi], wi:+wi, ck, si:+si}; };
 
 /* ═══ EVENTS ═══ */
-const EDIT_ONLY_SEL = ".slot, .mini, .tgt-input, .seg-btn, .prop-team, [data-delprop], .pool textarea, .addslot, .addweek";
+const EDIT_ONLY_SEL = ".slot, .mini, .tgt-input, .seg-btn, .prop-team, [data-delprop], .pool textarea, .addslot, .addweek, .pd-group-ok";
 document.addEventListener("input", e=>{
   if(locked && e.target.closest(EDIT_ONLY_SEL)) return;
   const t = e.target;
