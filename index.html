@@ -716,7 +716,8 @@ body.locked .pd-solo-add, body.locked .pd-solo-del {
    → 1주차(8/15)는 더컬만 단독 편성. COUNTIF 검증값 20 / 19 / 19 와 일치.
    ═══════════════════════════════════════════════════════════ */
 
-const KEY = "pgm26fw_v6";
+const KEY = "pgm26fw_v7";
+const KEY_V6 = "pgm26fw_v6";
 const KEY_V5 = "pgm26fw_v5";
 const KEY_V4 = "pgm26fw_v4";
 const KEY_V3 = "pgm26fw_v3";
@@ -787,14 +788,16 @@ const POOL_SEED = [
 // "코어" → guessTeam 단독으론 의류/잡화가 갈려 팀 판정이 애매해서(코어어센틱 참고) PD_BRAND_ALIAS와
 // 같은 방식으로 정식 표기 "코어어센틱"으로 저장한다.
 const PD_SOLO_SEED = [
-  {id:"solo1", brand:"제이슨우",   date:"2026-09-02", hours:[18,19]},
-  {id:"solo2", brand:"SJ와니",     date:"2026-09-07", hours:[8,9]},
-  {id:"solo3", brand:"스케쳐스",   date:"2026-09-07", hours:[20]},
-  {id:"solo4", brand:"모르간",     date:"2026-09-08", hours:[21,22]},
-  {id:"solo5", brand:"코어어센틱", date:"2026-09-09", hours:[21,22]},
-  {id:"solo6", brand:"스케쳐스",   date:"2026-09-12", hours:[19]},
-  {id:"solo7", brand:"코어어센틱", date:"2026-09-14", hours:[21,22]},
-  {id:"solo8", brand:"르네크루",   date:"2026-09-15", hours:[21,22]}
+  {id:"solo1",  brand:"제이슨우",   date:"2026-09-02", hours:[18,19]},
+  {id:"solo2",  brand:"SJ와니",     date:"2026-09-07", hours:[8,9]},
+  {id:"solo3",  brand:"스케쳐스",   date:"2026-09-07", hours:[20]},
+  {id:"solo4",  brand:"르네크루",   date:"2026-09-09", hours:[21,22]},
+  {id:"solo5",  brand:"스케쳐스",   date:"2026-09-12", hours:[19]},
+  {id:"solo6",  brand:"코어어센틱", date:"2026-09-14", hours:[21,22]},
+  {id:"solo7",  brand:"분트로이",   date:"2026-09-15", hours:[21]},
+  {id:"solo8",  brand:"SJ와니",     date:"2026-09-21", hours:[7,8]},
+  {id:"solo9",  brand:"제이슨우",   date:"2026-09-28", hours:[19,20]},
+  {id:"solo10", brand:"모르간",     date:"2026-09-29", hours:[21,22]}
 ];
 
 function buildDefault(){
@@ -859,7 +862,7 @@ function load(){
     // 구글시트에서 기존 제안의 상태·품목 구성 자체가 바뀐 경우(엔니튜드 편성 확정, 분트로이 품목/상태 변경,
     // 갓바디 상세 채워짐 등)는 병합으로 못 잡아서 KEY를 올려 완전히 새로 빌드해야 한다 — 옛 weeks/proposals/
     // products는 buildDefault()로 새로 빌드하고, pool 메모·목표 취급액(targets, 날짜 키라 스키마 영향 없음)만 이관한다.
-    for(const oldKey of [KEY_V5, KEY_V4, KEY_V3, KEY_V2, KEY_V1]){
+    for(const oldKey of [KEY_V6, KEY_V5, KEY_V4, KEY_V3, KEY_V2, KEY_V1]){
       const raw = localStorage.getItem(oldKey);
       if(!raw) continue;
       const old = JSON.parse(raw);
